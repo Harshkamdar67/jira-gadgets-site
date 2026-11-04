@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Security · Jira Dashboard Gadgets</title>
-  <meta name="description" content="How Epic Progress and Dashboard Notes are built, what Jira access they have, and how to report a security problem privately.">
+  <meta name="description" content="How Epic Progress, Release Progress and Dashboard Notes are built, what Jira access they have, and how to report a security problem privately.">
   <link rel="canonical" href="https://apps.harshkamdar.com/security.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Security · Jira Dashboard Gadgets">
-  <meta property="og:description" content="How Epic Progress and Dashboard Notes are built, what Jira access they have, and how to report a security problem privately.">
+  <meta property="og:description" content="How Epic Progress, Release Progress and Dashboard Notes are built, what Jira access they have, and how to report a security problem privately.">
   <meta property="og:url" content="https://apps.harshkamdar.com/security.html">
   <link rel="icon" href="assets/epic-progress.svg">
   <link rel="stylesheet" href="assets/style.css">
@@ -27,21 +27,22 @@
   </header>
   <main>
     <h1>Security</h1>
-    <p class="updated">Last updated 19 October 2026</p>
+    <p class="updated">Last updated 4 November 2026</p>
 
     <h2>How the apps are built</h2>
-    <p>Both apps are Atlassian Forge apps that qualify for Atlassian's Runs on Atlassian program. Their code runs on Atlassian's infrastructure. There are no servers or databases of ours, and the apps make no calls to anything outside Atlassian.</p>
+    <p>All three apps are Atlassian Forge apps that qualify for Atlassian's Runs on Atlassian program. Their code runs on Atlassian's infrastructure. There are no servers or databases of ours, and the apps make no calls to anything outside Atlassian.</p>
 
     <h2>What each app can access</h2>
     <table>
       <tr><th>App</th><th>Permission</th><th>What it is used for</th></tr>
       <tr><td>Epic Progress</td><td>Read Jira work (<code>read:jira-work</code>)</td><td>Reading epics, their child issues and field names. Every request runs as the person viewing the dashboard, so they only see what Jira already lets them see. The app cannot change issues.</td></tr>
+      <tr><td>Release Progress</td><td>Read Jira work (<code>read:jira-work</code>)</td><td>Reading a project's versions and the issues in them. Every request runs as the person viewing the dashboard, so they only see what Jira already lets them see. The app cannot change issues or versions.</td></tr>
       <tr><td>Dashboard Notes</td><td>App storage (<code>storage:app</code>)</td><td>Saving note text, images and the last five versions in Atlassian's app storage for your site. It does not read your Jira issues.</td></tr>
     </table>
 
     <h2>Data and logs</h2>
     <ul>
-      <li>Epic Progress stores nothing of its own. The gadget settings are stored by Jira with the dashboard.</li>
+      <li>Epic Progress and Release Progress store nothing of their own. The gadget settings are stored by Jira with the dashboard.</li>
       <li>Dashboard Notes stores notes in Atlassian's app storage. Notes are deleted when the app is uninstalled, in line with Atlassian's data retention rules.</li>
       <li>App logs record only the type of an unexpected error and an HTTP status code, not issue or note content. Logs stay in Atlassian's developer console.</li>
     </ul>
