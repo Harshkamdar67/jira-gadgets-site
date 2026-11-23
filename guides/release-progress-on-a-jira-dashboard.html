@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to see release (fix version) progress on a Jira Cloud dashboard</title>
+  <meta name="description" content="Four ways to track fix version progress in Jira Cloud: the Releases page, the Version report, the Road Map gadget and a saved filter, plus apps for a release dashboard.">
+  <link rel="canonical" href="https://apps.harshkamdar.com/guides/release-progress-on-a-jira-dashboard.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to see release (fix version) progress on a Jira Cloud dashboard">
+  <meta property="og:description" content="Four ways to track fix version progress in Jira Cloud: the Releases page, the Version report, the Road Map gadget and a saved filter, plus apps for a release dashboard.">
+  <meta property="og:url" content="https://apps.harshkamdar.com/guides/release-progress-on-a-jira-dashboard.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../assets/release-progress.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">Jira Dashboard Gadgets</a>
+    <nav>
+      <a href="../dashboard-notes/">Dashboard Notes</a>
+      <a href="../epic-progress/">Epic Progress</a>
+      <a href="../release-progress/">Release Progress</a>
+      <a href="../support.html">Support</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </header>
+  <main>
+    <h1>How to see release (fix version) progress on a Jira Cloud dashboard</h1>
+    <p class="updated">Last checked 23 November 2026</p>
+    <p>"Are we on track for the release?" is one of the most common questions a Jira dashboard has to answer. In Jira a release is a <strong>version</strong>, and an issue belongs to it through its <strong>Fix versions</strong> field. Jira Cloud has several built-in ways to see how far along a version is. I make Release Progress, one of the options below, so the built-in ones come first.</p>
+    <p>A note on words: Atlassian is renaming projects to <em>spaces</em> and issues to <em>work items</em>, so your site may use either. This guide uses the older names, but the menu names are given as they appear today.</p>
+
+    <h2>1. The Releases page, for one version at a time</h2>
+    <p>In your space navigation, select <strong>Releases</strong>, then select a version from the list. Its release page has a <strong>Progress</strong> section that sums up the status of the work in the version. If your team connects a code tool such as Bitbucket or GitHub, the page also shows commits, pull requests, builds and deployments for each issue, and can warn you about issues marked done that still have open pull requests.</p>
+    <p>This is the best place to check a release in detail before you ship it. It is not on a dashboard, though, and you look at one version at a time. In a team-managed project, the Releases feature has to be turned on first.</p>
+
+    <h2>2. The Version report, for a predicted date on a Scrum board</h2>
+    <p>On a company-managed Scrum board, select <strong>Reports</strong>, then <strong>Version Report</strong>, and choose the version from the drop-down. The report plots total and completed estimated work over time, so you can see scope being added. It also predicts a release date from the team's average daily velocity since the version started, with an optimistic date (velocity plus 10%) and a pessimistic one (velocity minus 10%).</p>
+    <p>Some limits worth knowing:</p>
+    <ul>
+      <li>It only works on Scrum boards in company-managed projects.</li>
+      <li>It needs estimates. No prediction appears until 10% of the version's estimated work is done.</li>
+      <li>It only counts issues that match the board's filter, and leaves out sub-tasks.</li>
+    </ul>
+    <p>The <strong>Release Burndown</strong> report, under <strong>Reports</strong> on the same kind of board, answers a related question: how many more sprints the remaining work needs at the team's recent velocity.</p>
+
+    <h2>3. The Road Map gadget, for upcoming versions on a dashboard</h2>
+    <p>Jira Cloud's built-in <strong>Road Map</strong> gadget shows the versions due for release within a period you choose, with a summary of progress on the issues in each. Edit your dashboard, add the gadget, and pick the projects and time window. It is the quickest built-in way to get several releases on a dashboard. It relies on each version having a release date, and it shows progress only, not whether the date is realistic.</p>
+
+    <h2>4. A saved filter and chart gadgets, for detail on a dashboard</h2>
+    <p>For more detail, build a filter and point standard gadgets at it. In the issue search, switch to JQL and use something like:</p>
+    <p><code>project = WEB AND fixVersion = "2.4"</code></p>
+    <p>Save it as a filter, then add these gadgets to your dashboard:</p>
+    <ul>
+      <li><strong>Pie Chart</strong> or <strong>Work item Statistics</strong>, grouped by <strong>Status</strong>, to show the split of done, in progress and to do.</li>
+      <li><strong>Filter Results</strong>, with a second filter that adds <code>AND statusCategory != Done</code>, to list the issues still open.</li>
+    </ul>
+    <p>To cover every upcoming release in one table, use <code>project = WEB AND fixVersion in unreleasedVersions()</code> with the <strong>Two Dimensional Filter Statistics</strong> gadget, putting Status on one axis and Fix Version on the other. Each row is then a version, with a count of issues in each status.</p>
+    <p>This works in any project type and needs no estimates. The catch is upkeep: a filter for a single version needs editing when the next release starts, and the counts are issues rather than story points.</p>
+
+    <h2>5. An app, for progress and a forecast in one gadget</h2>
+    <p>If you want every release in a project on a dashboard, with a sense of whether each will make its date, you need an app. <a href="../release-progress/">Release Progress</a> is one. I made it, so weigh what follows with that in mind.</p>
+    <p>It shows a bar for each unreleased version (or the versions you pick), by issues, story points or time. Each version has a <strong>What's left</strong> list of its open issues, and a forecast such as <em>Likely done Nov 14 · 85% sure by Nov 27</em>, worked out from how many of the version's issues the team actually finished each recent week. It flags versions that are at risk, overdue, stalled or growing in scope, and an at-risk version gets a suggestion of how many issues to move out, or which date to move to. The forecast is explained in more detail in <a href="forecast-when-a-jira-epic-will-finish.html">how to forecast when a Jira epic will finish</a>; the method is the same for releases.</p>
+    <p>What it does not do: it shows one project per gadget, it uses Fix versions only (not Affects versions), and it needs two weeks of history and three finished issues before it will forecast. It only reads Jira and never changes your versions. It is free for up to 10 users, then $0.75 per user per month, billed by Atlassian.</p>
+    <p>If you only need dates and a rough progress figure, the built-in Road Map gadget may be all you need, and costs nothing.</p>
+
+    <h2>Which to pick</h2>
+    <ul>
+      <li>Checking one release in detail before shipping: the Releases page.</li>
+      <li>Scrum, company-managed, estimates in story points: the Version report.</li>
+      <li>Upcoming releases on a dashboard with no setup: the Road Map gadget.</li>
+      <li>One important release on a dashboard, any project type: a saved filter with chart gadgets.</li>
+      <li>Every release in a project with forecasts and risk flags: an app such as Release Progress.</li>
+    </ul>
+    <p>For the same question about epics, see <a href="epic-progress-on-a-jira-dashboard.html">how to show epic progress on a Jira Cloud dashboard</a>.</p>
+  </main>
+  <footer>Made by Harsh Kamdar · <a href="../support.html">Get help</a></footer>
+</body>
+</html>

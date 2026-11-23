@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to forecast when a Jira epic will finish</title>
+  <meta name="description" content="Forecast a Jira Cloud epic's finish date from your team's real pace. The Epic burndown, Jira Plans, a throughput forecast you can do by hand, and a likely and an 85% date.">
+  <link rel="canonical" href="https://apps.harshkamdar.com/guides/forecast-when-a-jira-epic-will-finish.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to forecast when a Jira epic will finish">
+  <meta property="og:description" content="Forecast a Jira Cloud epic's finish date from your team's real pace. The Epic burndown, Jira Plans, a throughput forecast you can do by hand, and a likely and an 85% date.">
+  <meta property="og:url" content="https://apps.harshkamdar.com/guides/forecast-when-a-jira-epic-will-finish.html">
+  <meta property="og:image" content="https://apps.harshkamdar.com/assets/epic-progress-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/epic-progress.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">Jira Dashboard Gadgets</a>
+    <nav>
+      <a href="../dashboard-notes/">Dashboard Notes</a>
+      <a href="../epic-progress/">Epic Progress</a>
+      <a href="../release-progress/">Release Progress</a>
+      <a href="../support.html">Support</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </header>
+  <main>
+    <h1>How to forecast when a Jira epic will finish</h1>
+    <p class="updated">Last checked 23 November 2026</p>
+    <p>"When will this epic be done?" is a fair question, and a due date typed into Jira is not an answer to it. A better answer comes from how fast the team has actually been finishing the epic's work. This guide covers Jira Cloud's built-in options, then a simple forecast you can work out yourself in ten minutes. I make Epic Progress, which does that forecast for you, so it comes last.</p>
+
+    <h2>1. The Epic burndown, if you run Scrum with story points</h2>
+    <p>On a company-managed Scrum board, select <strong>Reports</strong>, then <strong>Epic Burndown</strong>, and choose the epic. Jira takes the team's velocity (the average work completed over the last three sprints), divides the epic's remaining work by it, and shows how many more sprints that should take.</p>
+    <p>It is a good start, with some limits:</p>
+    <ul>
+      <li>It only works on Scrum boards in company-managed projects.</li>
+      <li>Only estimated issues count. If more than 30% of the issues have no estimate, Jira marks the prediction as unreliable.</li>
+      <li>It gives one number of sprints, with no sense of how sure it is.</li>
+    </ul>
+
+    <h2>2. Jira Plans, if you have Premium or Enterprise</h2>
+    <p>Jira Plans (once called Advanced Roadmaps) is included in Jira Cloud Premium and Enterprise. Its auto-scheduler places work on a timeline using estimates, team capacity and velocity, and dependencies between issues. It suits planning several teams at once, but depends on good estimates and capacity settings, though: issues without an estimate are left out of the capacity sums, so a half-estimated epic can look closer to done than it is.</p>
+
+    <h2>3. A throughput forecast you can do yourself</h2>
+    <p>Both options above rest on estimates. A throughput forecast does not. It asks a simpler question: how many of this epic's issues did the team finish each week, and how many are left? It works on any board, in any project type, and is usually more honest, because it is based on what really happened.</p>
+
+    <h3>Count what is left</h3>
+    <p>Search with JQL for the epic's open issues. Replace <code>WEB-1</code> with your epic's key:</p>
+    <p><code>parent = WEB-1 AND statusCategory != Done</code></p>
+    <p>Note the number of results. Say it is 12.</p>
+
+    <h3>Count what was finished each week</h3>
+    <p>Run one search per week, going back about six weeks, but not before work on the epic began:</p>
+    <p><code>parent = WEB-1 AND resolved &gt;= -7d</code><br>
+    <code>parent = WEB-1 AND resolved &gt;= -14d AND resolved &lt; -7d</code><br>
+    <code>parent = WEB-1 AND resolved &gt;= -21d AND resolved &lt; -14d</code></p>
+    <p>and so on. Write the counts down. Say they are 2, 0, 3, 1, 4 and 2.</p>
+    <p>One catch: these searches use the <strong>Resolved</strong> date, which Jira only sets when an issue gets a resolution. If your workflow moves issues to done without setting one, the searches will find nothing. Ask your Jira admin, who can check the workflow.</p>
+
+    <h3>The quick answer: an average</h3>
+    <p>Twelve issues finished in six weeks is 2 a week. With 12 left, that is about 6 weeks. This is a reasonable middle guess, but treat it as a coin toss: the team is about as likely to be late as early. If you promise this date, you will miss it about half the time.</p>
+
+    <h3>A safer date: simulate it</h3>
+    <p>Real weeks vary. Here they ran from 0 to 4. To turn that variation into a date you can commit to, simulate many possible futures, a method often called Monte Carlo:</p>
+    <ol>
+      <li>Pick one of your past weekly counts at random and add it to a running total. That is one simulated week.</li>
+      <li>Keep going until the total reaches the number of issues left. Note how many weeks it took.</li>
+      <li>Repeat the whole thing a thousand times.</li>
+    </ol>
+    <p>Sort the thousand results. The middle one is your <strong>likely</strong> date. The one 85% of the way along is a date you can be 85% sure of, because 85 in 100 of the simulated futures finished by then. In a spreadsheet, <code>=INDEX(A1:A6, RANDBETWEEN(1, 6))</code> picks a random week from counts in cells A1 to A6, which is enough to build this in Excel or Google Sheets.</p>
+    <p>The likely date is good for planning. The 85% date is the one to give people who will plan around you.</p>
+
+    <h3>Keep it honest</h3>
+    <ul>
+      <li>Only use weeks since work on the epic began. Counting empty weeks from before it started makes the forecast too late.</li>
+      <li>Use recent weeks, not the whole history. A team's pace changes.</li>
+      <li>Watch for new issues being added. If the epic grows as fast as it shrinks, no forecast will hold, and that is worth saying out loud.</li>
+      <li>This counts issues, not their size. It works best when issues are roughly similar in size. Splitting very large issues helps.</li>
+    </ul>
+
+    <h2>4. An app that does the forecast on a dashboard</h2>
+    <p>For every epic on a dashboard, kept up to date, an app saves the sums. <a href="../epic-progress/">Epic Progress</a> is one. I made it, so weigh what follows with that in mind.</p>
+    <p>It runs the forecast above for each epic: it looks at how many of the epic's issues were finished in each week since work began, up to the last eight weeks, runs 1,000 simulations, and shows a line such as <em>Likely done Nov 14 · 85% sure by Nov 27</em>. Hovering over the line shows what it is based on. It also shows a progress bar by issues, story points or time, a list of each epic's open issues, and flags epics that are at risk (the 85% date lands after the due date or Target end), overdue, stalled or growing in scope.</p>
+    <p>It will not forecast until an epic has two weeks of history and three finished issues, and it counts issues rather than points. It is free for up to 10 users, then $0.90 per user per month, billed by Atlassian.</p>
+    <p>Other tools do this too. If you want flow metrics across a whole board, such as cycle time and Monte Carlo forecasts for a backlog, ActionableAgile Analytics on the Atlassian Marketplace is a well-established choice. If you run Scrum with good estimates, the built-in Epic burndown may be all you need.</p>
+
+    <h2>Which to pick</h2>
+    <ul>
+      <li>Scrum, company-managed, well-estimated work: the Epic burndown.</li>
+      <li>Planning many teams on Premium or Enterprise: Jira Plans.</li>
+      <li>One epic, any board, no estimates: the throughput forecast above, by hand.</li>
+      <li>Every epic on a dashboard, with a likely and an 85% date: an app such as Epic Progress.</li>
+    </ul>
+    <p>The same forecast works for releases: see <a href="release-progress-on-a-jira-dashboard.html">how to see release progress on a Jira Cloud dashboard</a>. For progress rather than dates, see <a href="epic-progress-on-a-jira-dashboard.html">how to show epic progress on a Jira Cloud dashboard</a>.</p>
+  </main>
+  <footer>Made by Harsh Kamdar · <a href="../support.html">Get help</a></footer>
+</body>
+</html>
