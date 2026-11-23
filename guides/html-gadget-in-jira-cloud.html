@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>There is no HTML gadget in Jira Cloud: what to use instead</title>
+  <meta name="description" content="Jira Cloud has no HTML or Text gadget. The built-in options for dashboard text and announcements, the apps that fill the gap, and what to do with old HTML gadgets.">
+  <link rel="canonical" href="https://apps.harshkamdar.com/guides/html-gadget-in-jira-cloud.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="There is no HTML gadget in Jira Cloud: what to use instead">
+  <meta property="og:description" content="Jira Cloud has no HTML or Text gadget. The built-in options for dashboard text and announcements, the apps that fill the gap, and what to do with old HTML gadgets.">
+  <meta property="og:url" content="https://apps.harshkamdar.com/guides/html-gadget-in-jira-cloud.html">
+  <meta property="og:image" content="https://apps.harshkamdar.com/assets/dashboard-notes-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/dashboard-notes.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">Jira Dashboard Gadgets</a>
+    <nav>
+      <a href="../dashboard-notes/">Dashboard Notes</a>
+      <a href="../epic-progress/">Epic Progress</a>
+      <a href="../release-progress/">Release Progress</a>
+      <a href="../support.html">Support</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </header>
+  <main>
+    <h1>There is no HTML gadget in Jira Cloud: what to use instead</h1>
+    <p class="updated">Last checked 23 November 2026</p>
+    <p>If you are moving from Jira Server or Data Center, or you have read an old forum answer, you may be looking for the gadget that let you put your own HTML on a dashboard. It does not exist in Jira Cloud. This page explains why, what Jira Cloud offers instead, and how to move the content of an old HTML gadget across. I make Dashboard Notes, one of the options below, so the built-in ones come first.</p>
+
+    <h2>Why it is missing</h2>
+    <p>Jira Server had a <strong>Text</strong> gadget that could show any HTML. Atlassian shipped it switched off, because a gadget that runs arbitrary HTML is a security risk: anyone who can edit it can put script on a page other people open. Atlassian removed it from Jira Cloud for the same reason. Recent Data Center versions have replaced it with a <strong>Rich Text</strong> gadget that does not accept HTML. Jira Cloud's list of built-in gadgets has neither.</p>
+    <p>So the honest answer is that there is no way to put raw HTML, scripts or iframes on a Jira Cloud dashboard without building your own app. For most teams that is fine, because what they really wanted was formatted text, links or a notice. Those are all possible.</p>
+
+    <h2>What Jira Cloud includes</h2>
+
+    <h3>An announcement banner, for a site-wide notice</h3>
+    <p>If the goal is a notice everyone sees, such as planned downtime or a process change, a banner may suit better than a gadget. A Jira admin can set one up under <strong>Settings</strong> &gt; <strong>System</strong> &gt; <strong>Announcement banner</strong>.</p>
+    <ul>
+      <li>The message can be up to 650 characters and can include links. HTML and CSS are not supported.</li>
+      <li>You choose a colour, from grey for general notes to red for emergencies.</li>
+      <li>The audience is either licensed users only (the default) or everyone who can view Jira, including anonymous users.</li>
+      <li>You decide whether people can dismiss it. By default they cannot.</li>
+    </ul>
+    <p>The banner sits at the top of Jira, not on one dashboard, and only Jira admins can change it. It is meant for short-lived notices that matter to everyone.</p>
+
+    <h3>The Introduction gadget, for a short welcome</h3>
+    <p>Jira Cloud has an <strong>Introduction</strong> gadget that shows a configurable message. The text is a site-wide setting: a Jira admin sets it under <strong>Settings</strong> &gt; <strong>System</strong> &gt; <strong>General Configuration</strong> &gt; <strong>Edit Settings</strong>, where it is described as a short introduction message for the default dashboard. Because there is one message for the whole site, it is no use for notes that differ from team to team.</p>
+
+    <h3>Filter Results, when the content is really a list of issues</h3>
+    <p>Many HTML gadgets were hand-made lists: "known issues", "release blockers", "things waiting on legal". If yours was, replace it with a saved filter and a <strong>Filter Results</strong> gadget. It updates itself, so nobody has to remember to edit the list.</p>
+
+    <h2>Moving an old HTML gadget to Cloud</h2>
+    <p>Before choosing a replacement, open the old gadget's HTML and sort what it does into three groups:</p>
+    <ul>
+      <li><strong>Text, headings, links, lists and tables.</strong> These move across easily to a text gadget app. Copy the text as it appears on the old dashboard, not the HTML source, then tidy the formatting in the new gadget.</li>
+      <li><strong>Live data</strong>, such as embedded charts, iframes or scripts that call another system. These will not work in any text gadget. Look for a built-in gadget or a Marketplace app that shows the same data, or link to the page where it lives.</li>
+      <li><strong>Custom styling</strong>, such as brand colours and fonts. Expect to lose most of this. Text gadget apps match Jira's own look instead, which also means they keep working in dark mode.</li>
+    </ul>
+    <p>If an image was linked from a server inside your network, it will not load in Jira Cloud for people outside that network. Re-upload it, or use an app that stores images for you.</p>
+
+    <h2>Text gadget apps</h2>
+    <p>For formatted notes on a dashboard, you need an app from the Atlassian Marketplace. Two free ones:</p>
+    <ul>
+      <li><strong>Rich Text Gadget</strong> from Atlassian Labs is free and widely installed. Its Marketplace listing marks it as unsupported, and its reviews mention text that does not match Jira's font, no dark mode, and images that must already be hosted at a public web address.</li>
+      <li><strong><a href="../dashboard-notes/">Dashboard Notes</a></strong> is free, and I made it. It has headings, bold and italic, bullet, numbered and check lists, tables, quotes and links that open in a new tab. You can paste or drag images straight in; they are stored in Atlassian's app storage, so no public web address is needed. It follows Jira's light or dark theme, can add a coloured accent bar to make a note stand out, and keeps the last five saved versions. Only people who can edit the dashboard can change a note.</li>
+    </ul>
+    <p>Neither is an HTML gadget. Dashboard Notes, for one, does not run your own HTML, scripts or iframes, for the same security reason Atlassian removed the Text gadget. If you truly need custom HTML or scripts, the route is to build your own gadget with Atlassian Forge, Atlassian's platform for Jira apps.</p>
+
+    <h2>Which to pick</h2>
+    <ul>
+      <li>A notice every Jira user should see: the announcement banner.</li>
+      <li>One welcome message for the whole site: the Introduction gadget.</li>
+      <li>A list of issues: a saved filter and the Filter Results gadget.</li>
+      <li>Formatted notes, checklists or links on one team's dashboard: a text gadget app such as Dashboard Notes or Rich Text Gadget.</li>
+      <li>Real custom HTML or scripts: your own Forge app.</li>
+    </ul>
+    <p>For tips on writing dashboard notes people actually read, see <a href="text-and-checklists-on-a-jira-dashboard.html">how to add formatted text, a checklist or an announcement to a Jira Cloud dashboard</a>. If the note is there to report progress, a gadget that reads Jira directly will stay accurate without editing: see <a href="release-progress-on-a-jira-dashboard.html">release progress</a> and <a href="epic-progress-on-a-jira-dashboard.html">epic progress</a> on a dashboard.</p>
+  </main>
+  <footer>Made by Harsh Kamdar · <a href="../support.html">Get help</a></footer>
+</body>
+</html>
