@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlassian Connect end of support: auditing Jira dashboard gadgets for Forge and Runs on Atlassian</title>
+  <meta name="description" content="Atlassian Connect reaches end of support on 31 January 2027. A practical checklist for Jira Cloud admins to audit legacy dashboard gadgets and verify Forge Runs on Atlassian apps.">
+  <link rel="canonical" href="https://apps.harshkamdar.com/guides/connect-to-forge-runs-on-atlassian-jira-dashboard-gadgets.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Atlassian Connect end of support: auditing Jira dashboard gadgets for Forge and Runs on Atlassian">
+  <meta property="og:description" content="Atlassian Connect reaches end of support on 31 January 2027. A practical checklist for Jira Cloud admins to audit legacy dashboard gadgets and verify Forge Runs on Atlassian apps.">
+  <meta property="og:url" content="https://apps.harshkamdar.com/guides/connect-to-forge-runs-on-atlassian-jira-dashboard-gadgets.html">
+  <meta property="og:image" content="https://apps.harshkamdar.com/assets/epic-progress-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/epic-progress.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">Jira Dashboard Gadgets</a>
+    <nav>
+      <a href="../dashboard-notes/">Dashboard Notes</a>
+      <a href="../epic-progress/">Epic Progress</a>
+      <a href="../release-progress/">Release Progress</a>
+      <a href="../support.html">Support</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Atlassian Connect end of support: auditing Jira dashboard gadgets for Forge and Runs on Atlassian</h1>
+    <p class="updated">Last checked 7 December 2026</p>
+    <p>Atlassian Connect reaches official end of support on <strong>31 January 2027</strong>. For Jira Cloud admins, dashboard gadgets are one of the quietest places where unmigrated apps hide: a broken report or blank text box often sits unnoticed until a Monday executive review. This guide explains the timeline, what the Runs on Atlassian badge actually verifies, and how to audit your site's gadgets in ten minutes.</p>
+
+    <h2>The Connect deprecation timeline</h2>
+    <p>Atlassian's phased move from Connect to Forge has three milestones that matter to site admins:</p>
+    <ul>
+      <li><strong>17 September 2025:</strong> Atlassian stopped accepting new Connect apps on the Marketplace.</li>
+      <li><strong>March 2026:</strong> Marketplace apps still running purely on Connect descriptors could no longer ship functional updates without moving to Forge.</li>
+      <li><strong>31 January 2027:</strong> Official end of support for Atlassian Connect. Connect does not enter a maintained steady state; routine compatibility fixes stop, so unmigrated Connect apps risk progressive breakage as Jira Cloud's UI and dashboard framework change.</li>
+    </ul>
+
+    <h2>Why dashboard gadgets feel the impact first</h2>
+    <p>Many older Jira Cloud dashboard gadgets were built as lightweight Connect iframes hosted on a vendor's external server, or installed years ago as free Atlassian Labs experiments. Three problems show up regularly in admin reviews:</p>
+    <ul>
+      <li><strong>Security and data-residency friction.</strong> Connect gadgets send Jira API traffic through vendor-hosted servers outside Atlassian, requiring separate vendor security reviews and data-residency checks.</li>
+      <li><strong>Dark mode and UI drift.</strong> Legacy iframe gadgets often hardcode light backgrounds and serif or non-Atlassian fonts, breaking visual contrast on dark-theme dashboards.</li>
+      <li><strong>Silent blank boxes.</strong> When an unsupported vendor server expires, fails an authentication handshake, or lags behind a Jira Cloud dashboard update, the gadget renders an empty frame with no clear explanation for viewers.</li>
+    </ul>
+
+    <h2>What "Runs on Atlassian" actually means</h2>
+    <p>Not every Forge app qualifies for the <strong>Runs on Atlassian</strong> badge. A vendor can migrate an app's wrapper to Forge while still calling an external backend server. Atlassian assigns the Runs on Atlassian badge automatically — vendors cannot self-certify it — only when an app passes continuous checks for all three criteria:</p>
+    <ol>
+      <li><strong>Atlassian-hosted compute and storage only.</strong> No vendor servers or external databases sit in the request path.</li>
+      <li><strong>Data residency alignment.</strong> Any app storage follows the Jira site's own Atlassian data residency region.</li>
+      <li><strong>No external end-user data egress.</strong> Customer and issue data never leaves Atlassian's infrastructure.</li>
+    </ol>
+
+    <h2>A 10-minute admin audit for your Jira dashboards</h2>
+    <ol>
+      <li><strong>List installed dashboard apps in Atlassian Administration.</strong> Open <strong>Apps</strong> &gt; <strong>Manage apps</strong> and look for legacy Connect indicators or apps whose last Marketplace update predates March 2026.</li>
+      <li><strong>Check the Marketplace Privacy &amp; Security tab for each app.</strong> Confirm whether the listing displays the <strong>Runs on Atlassian</strong> badge, whether it stores data externally, and what scopes it requests. A read-only reporting gadget should not need write scopes across your entire Jira instance.</li>
+      <li><strong>Flag unsupported Atlassian Labs gadgets.</strong> Apps like Atlassian Labs' Rich Text Gadget carry an explicit unsupported notice on the Marketplace. Check which executive or team dashboards rely on them before they break.</li>
+      <li><strong>Test in both themes and as a non-admin viewer.</strong> Open your busiest dashboards in dark mode and under a standard Jira user account to confirm gadgets respect project permissions and stay legible.</li>
+      <li><strong>Replace single-purpose legacy gadgets cleanly.</strong> Where an old Connect app was only used for notes, epic roll-ups or release status, replacing it with a native Jira view or a minimal Forge gadget removes both migration risk and vendor surface area.</li>
+    </ol>
+
+    <h2>Our Runs on Atlassian dashboard gadgets</h2>
+    <p>Disclosure: I build the three Forge gadgets documented on this site. Every one of them runs strictly on Atlassian Forge with zero external servers, zero outbound egress and the narrowest possible scope:</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Gadget</th><th>Job</th><th>Scope</th><th>Data stored</th><th>Price</th></tr>
+      <tr>
+        <td><a href="../dashboard-notes/">Dashboard Notes</a></td>
+        <td>Rich text, checklists, tables, links and pasted images (replaces HTML / Rich Text gadgets)</td>
+        <td><code>storage:app</code></td>
+        <td>Notes, images and 5-version history in Atlassian's Forge app storage</td>
+        <td>Free</td>
+      </tr>
+      <tr>
+        <td><a href="../epic-progress/">Epic Progress</a></td>
+        <td>Multi-epic progress bars by issues, points or time, with throughput forecasts and risk flags</td>
+        <td><code>read:jira-work</code></td>
+        <td>None (reads Jira as the viewing user)</td>
+        <td>Free up to 10 users, then $0.90/user/mo</td>
+      </tr>
+      <tr>
+        <td><a href="../release-progress/">Release Progress</a></td>
+        <td>Fix version progress bars, changelog-backed scope flags and finish forecasts</td>
+        <td><code>read:jira-work</code></td>
+        <td>None (reads Jira as the viewing user)</td>
+        <td>Free up to 10 users, then $0.75/user/mo</td>
+      </tr>
+    </table>
+    </div>
+    <p>Full scope explanations, logging details and vulnerability reporting channels are documented on the <a href="../security.html">security page</a>. If you are replacing legacy text gadgets specifically, see <a href="html-gadget-in-jira-cloud.html">what to use instead of an HTML gadget in Jira Cloud</a>.</p>
+  </main>
+  <footer>Made by Harsh Kamdar · <a href="../security.html">Security</a> · <a href="../support.html">Get help</a></footer>
+</body>
+</html>

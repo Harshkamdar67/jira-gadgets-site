@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to track release scope creep and run a Monte Carlo forecast in Jira Cloud</title>
+  <meta name="description" content="Why Jira release dates slip, how to spot fix version scope creep natively and with changelog history, and how to run a likely vs 85% Monte Carlo forecast.">
+  <link rel="canonical" href="https://apps.harshkamdar.com/guides/track-release-scope-creep-and-monte-carlo-forecasting-in-jira-cloud.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to track release scope creep and run a Monte Carlo forecast in Jira Cloud">
+  <meta property="og:description" content="Why Jira release dates slip, how to spot fix version scope creep natively and with changelog history, and how to run a likely vs 85% Monte Carlo forecast.">
+  <meta property="og:url" content="https://apps.harshkamdar.com/guides/track-release-scope-creep-and-monte-carlo-forecasting-in-jira-cloud.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../assets/release-progress.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">Jira Dashboard Gadgets</a>
+    <nav>
+      <a href="../dashboard-notes/">Dashboard Notes</a>
+      <a href="../epic-progress/">Epic Progress</a>
+      <a href="../release-progress/">Release Progress</a>
+      <a href="../support.html">Support</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </header>
+  <main>
+    <h1>How to track release scope creep and run a Monte Carlo forecast in Jira Cloud</h1>
+    <p class="updated">Last checked 7 December 2026</p>
+    <p>Most Jira releases do not miss their date because the team suddenly slowed down. They miss because new issues kept entering the <strong>Fix version</strong> faster than the team was closing them, while everyone stared at an average velocity date that was really a coin toss. This guide shows how to detect release scope creep and run a Monte Carlo finish forecast in Jira Cloud, starting with what Jira gives you out of the box. I make <a href="../release-progress/">Release Progress</a>, which automates these checks on a dashboard, so it comes last.</p>
+
+    <h2>Why standard release tracking misses scope creep</h2>
+    <p>A common JQL shortcut for spotting new work in a release is:</p>
+    <p><code>project = WEB AND fixVersion = "2.4" AND created &gt;= -14d</code></p>
+    <p>That catches freshly created bugs, but it misses the most common form of release scope creep: an issue that was created three months ago in the backlog and only tagged with <code>fixVersion = "2.4"</code> yesterday. To measure scope growth honestly, you have to look at <strong>when the Fix Version was assigned</strong>, not when the issue was created.</p>
+
+    <h2>1. Built-in Jira Cloud options</h2>
+
+    <h3>Version Report and Release Burndown (company-managed Scrum)</h3>
+    <p>On a company-managed Scrum board, open <strong>Reports</strong> &gt; <strong>Version Report</strong> and select your release. The top line shows total scope over time, so upward steps immediately show scope additions, and the report projects a release date window from average daily velocity.</p>
+    <p>The limits to watch for:</p>
+    <ul>
+      <li>Neither report is available on Kanban boards or team-managed projects.</li>
+      <li>Both require estimates; unestimated issues do not move the total scope line until estimated, and the Version Report waits until 10% of estimated work is done.</li>
+      <li>Neither can be placed on a Jira dashboard to compare several upcoming releases side by side.</li>
+    </ul>
+
+    <h3>Filter counts and Releases page (any project type)</h3>
+    <p>In team-managed or Kanban projects, check the project's <strong>Releases</strong> page for a single version's status bar, or track weekly net flow on a dashboard with two saved filters:</p>
+    <ul>
+      <li>Remaining scope: <code>project = WEB AND fixVersion = "2.4" AND statusCategory != Done</code></li>
+      <li>Closed in the last two weeks: <code>project = WEB AND fixVersion = "2.4" AND resolved &gt;= -14d</code></li>
+    </ul>
+    <p>Write down the remaining count every Monday. If the team closed 8 issues over two weeks yet the remaining count dropped by only 2 (or went up), scope is growing inside the release.</p>
+
+    <h2>2. Running a Monte Carlo forecast for a release</h2>
+    <p>Dividing remaining issues by average weekly completions gives a 50/50 guess: half the time the release finishes earlier, half the time it ships late. A Monte Carlo simulation uses your team's real week-to-week variation to give you a <strong>likely date</strong> (50th percentile) and a <strong>safe commitment date</strong> (85th percentile).</p>
+    <ol>
+      <li><strong>Collect recent weekly throughput.</strong> Count how many issues in the release were finished in each of the last 4 to 8 weeks — starting only from the week work actually entered the release, so empty weeks beforehand do not skew the math. Example weekly counts: <code>3, 1, 4, 2, 0, 3</code>.</li>
+      <li><strong>Count remaining open issues.</strong> Say <code>14</code> issues remain in <code>fixVersion = "2.4"</code>.</li>
+      <li><strong>Simulate 1,000 possible futures.</strong> For each run, randomly pick one of your past weekly counts, add it to the total, and count how many weeks it takes to reach <code>14</code>.</li>
+      <li><strong>Read two percentiles.</strong> Sort all 1,000 results from shortest to longest. The 500th value is your <em>likely</em> finish date; the 850th value is your <em>85% sure</em> finish date.</li>
+    </ol>
+    <p>In Google Sheets or Excel, if your weekly counts sit in <code>A1:A6</code>, each simulated week is <code>=INDEX($A$1:$A$6, RANDBETWEEN(1, 6))</code>. Sum across columns until the cumulative total reaches remaining issues, then take <code>=PERCENTILE(results, 0.5)</code> and <code>=PERCENTILE(results, 0.85)</code>.</p>
+
+    <h2>3. Turning a late forecast into a scope decision</h2>
+    <p>Once your 85% date lands past the target release date, there are only two honest levers: move the date or cut scope. Using the same 1,000 simulated runs, check how many issues finish on or before the target release date in at least 85% of runs. Subtract that number from your current open count. That difference is the number of open issues you would need to move to the next release to hit the date at the team's real pace.</p>
+
+    <h2>4. Automating both checks on a Jira dashboard</h2>
+    <p>If you track several releases at once and do not want to maintain spreadsheets every Monday, <a href="../release-progress/">Release Progress</a> runs these checks automatically inside a read-only Jira Cloud dashboard gadget:</p>
+    <ul>
+      <li><strong>Changelog-backed scope tracking:</strong> It reads each issue's Fix Version history via Jira's bulk changelog API, so old backlog tickets moved into a release last week count as newly added scope — and empty weeks before the first issue joined the version do not distort the forecast.</li>
+      <li><strong>Scope growing and stalled flags:</strong> Flags any release where more issues were added than finished over the last two weeks, or where nothing finished in two weeks.</li>
+      <li><strong>Likely and 85% forecasts with scope-cut what-if:</strong> Runs 1,000 seeded simulations per unreleased version and tells you plainly how many open issues to move out to hit the release date (or which date fits the current scope).</li>
+      <li><strong>Works on any project type:</strong> Company-managed and team-managed projects, Scrum or Kanban, measuring progress by issues, story points or time logged against original estimates, while showing how many issues lack estimates.</li>
+    </ul>
+    <p>Limits to know upfront: Release Progress shows one project per gadget, reads Fix versions only (not Affects versions), counts issues rather than story points for forecasts, and waits for two weeks of history and three finished issues before forecasting. It runs entirely on Atlassian Forge with read-only <code>read:jira-work</code> access, and is free for up to 10 users ($0.75/user/month above that on the <a href="https://marketplace.atlassian.com/apps/3806658379">Atlassian Marketplace</a>).</p>
+
+    <p>Related guides: <a href="release-progress-on-a-jira-dashboard.html">how to see release (fix version) progress on a Jira Cloud dashboard</a> and <a href="forecast-when-a-jira-epic-will-finish.html">how to forecast when a Jira epic will finish</a>.</p>
+  </main>
+  <footer>Made by Harsh Kamdar · <a href="../security.html">Security</a> · <a href="../support.html">Get help</a></footer>
+</body>
+</html>

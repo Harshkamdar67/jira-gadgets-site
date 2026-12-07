@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Best epic progress gadgets for Jira Cloud: comparing your options</title>
+  <meta name="description" content="A plain comparison of Jira Cloud epic progress dashboard gadgets: built-in Jira options, Epic Progress, ESU, Great Gadgets, and full reporting suites.">
+  <link rel="canonical" href="https://apps.harshkamdar.com/guides/best-epic-progress-gadgets-for-jira-cloud.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Best epic progress gadgets for Jira Cloud: comparing your options">
+  <meta property="og:description" content="A plain comparison of Jira Cloud epic progress dashboard gadgets: built-in Jira options, Epic Progress, ESU, Great Gadgets, and full reporting suites.">
+  <meta property="og:url" content="https://apps.harshkamdar.com/guides/best-epic-progress-gadgets-for-jira-cloud.html">
+  <meta property="og:image" content="https://apps.harshkamdar.com/assets/epic-progress-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/epic-progress.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">Jira Dashboard Gadgets</a>
+    <nav>
+      <a href="../dashboard-notes/">Dashboard Notes</a>
+      <a href="../epic-progress/">Epic Progress</a>
+      <a href="../release-progress/">Release Progress</a>
+      <a href="../support.html">Support</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Best epic progress gadgets for Jira Cloud: comparing your options</h1>
+    <p class="updated">Last checked 7 December 2026</p>
+    <p>Jira Cloud still has no built-in dashboard gadget that draws a progress bar per epic. When a Jira admin or delivery manager needs to show multiple epics on one dashboard, there are four main paths: Jira's own workarounds, a single-purpose Forge gadget, an issue-panel tool with a gadget add-on, or a full reporting suite. I make <a href="../epic-progress/">Epic Progress</a>, one of the apps below, so read with that in mind and start with the built-in checks first.</p>
+
+    <h2>What actually breaks in most epic dashboards</h2>
+    <p>Before picking a gadget, check the four failure modes that cause teams to abandon an epic dashboard after a month:</p>
+    <ul>
+      <li><strong>Team-managed projects get missed.</strong> Older guides and legacy apps still rely on <code>Epic Link</code> instead of the <code>Parent</code> field, or read only the classic "Story Points" field and ignore "Story point estimate".</li>
+      <li><strong>Unestimated issues hide real scope.</strong> If an epic has 10 done points and 10 open points, a story-point bar says 50% done even when eight more child issues have no estimate at all.</li>
+      <li><strong>Percent complete does not answer "will it be on time?"</strong> An epic at 75% can still miss its due date by three weeks if the team has stopped closing its issues or keeps adding new scope.</li>
+      <li><strong>Legacy Connect hosting and dark mode mismatches.</strong> As Atlassian Connect reaches end of support on 31 January 2027, older gadgets that depend on external vendor servers or fixed light CSS create both security review work and unreadable dark-theme dashboards.</li>
+    </ul>
+
+    <h2>Side-by-side comparison</h2>
+    <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Option</th>
+        <th>Multi-epic bars on dashboard</th>
+        <th>Points &amp; time</th>
+        <th>Finish forecast &amp; risk flags</th>
+        <th>Best fit</th>
+      </tr>
+      <tr>
+        <td><strong>Jira built-in</strong> (Timeline, Epic report, Filter / Pie gadgets)</td>
+        <td>No. One filter and chart per epic on dashboards; Timeline is per-project only.</td>
+        <td>Epic report supports points on company-managed Scrum boards only.</td>
+        <td>Epic burndown predicts sprints on Scrum boards if &gt;70% estimated. No risk flags.</td>
+        <td>Teams tracking one or two epics, or already living inside one project's Timeline.</td>
+      </tr>
+      <tr>
+        <td><strong><a href="../epic-progress/">Epic Progress</a></strong></td>
+        <td>Yes. Every open epic in a project, or any cross-project JQL query (up to 50 epics).</td>
+        <td>Issues, story points (both fields) or time logged vs original estimate. Counts unestimated issues.</td>
+        <td>Likely and 85% finish dates from weekly throughput; at-risk, overdue, stalled and scope-growing flags with scope-cut what-if.</td>
+        <td>Admins who want one lightweight, read-only Runs on Atlassian gadget with zero setup overhead. Free up to 10 users.</td>
+      </tr>
+      <tr>
+        <td><strong>ESU Lite / ESU Standard</strong></td>
+        <td>Lite adds an issue panel only; dashboard gadget requires paid Standard edition.</td>
+        <td>Lite tracks issue counts and time sums; story points are in Standard.</td>
+        <td>No throughput forecast or stalled/scope flags.</td>
+        <td>Teams that mainly want detailed time budgets and an editable worksheet inside each epic's issue view.</td>
+      </tr>
+      <tr>
+        <td><strong>Great Gadgets</strong></td>
+        <td>Yes, via Pivot Table and Agile reporting gadgets.</td>
+        <td>Issues, story points, time and custom numeric fields.</td>
+        <td>Velocity, burnup/burndown and cycle-time charts; more configuration to assemble.</td>
+        <td>Teams that want a broad library of Scrum, Kanban and SAFe charts from one paid app.</td>
+      </tr>
+      <tr>
+        <td><strong>Dashboard Hub / Custom Charts / eazyBI</strong></td>
+        <td>Yes, inside custom chart builders or standalone dashboard layers.</td>
+        <td>Full custom field and multi-dimensional support.</td>
+        <td>Varies by suite; generally requires building reports rather than drop-in epic flags.</td>
+        <td>Organisations that need cross-product BI, custom calculated formulas or external sharing.</td>
+      </tr>
+    </table>
+    </div>
+
+    <h2>How to choose without overbuying</h2>
+    <ol>
+      <li><strong>Start with native Jira if you only track one project by issue count.</strong> Turn on Progress in the project Timeline's View settings, or add a Two-Dimensional Filter Statistics gadget grouped by Parent and Status. See <a href="epic-progress-on-a-jira-dashboard.html">how to show epic progress on a Jira Cloud dashboard</a> for the exact JQL.</li>
+      <li><strong>Pick a single-purpose Forge gadget if you only need an epic dashboard.</strong> Installing a 30-gadget BI suite just to get epic progress bars adds licensing cost, admin training and broader Jira permissions than the job needs. A focused Forge app like <a href="../epic-progress/">Epic Progress</a> requests only <code>read:jira-work</code>, runs as the viewing user, stores nothing outside Jira and qualifies for Runs on Atlassian.</li>
+      <li><strong>Pick a full reporting suite if you need cross-tool BI or custom calculated charts.</strong> If leadership also wants custom pie charts, SLA matrices, financial roll-ups or Confluence wallboards across dozens of dimensions, Great Gadgets, Custom Charts or eazyBI will save you from installing five separate apps.</li>
+      <li><strong>Check architecture before signing an annual renewal.</strong> Verify on the Marketplace Privacy &amp; Security tab whether the app runs on Forge (Runs on Atlassian) or still depends on legacy Connect servers. See our <a href="connect-to-forge-runs-on-atlassian-jira-dashboard-gadgets.html">Connect to Forge gadget audit guide</a>.</li>
+    </ol>
+
+    <h2>Where Epic Progress is not the right fit</h2>
+    <p>To save you a wasted trial, do not install Epic Progress if you need any of the following:</p>
+    <ul>
+      <li>An issue-view panel inside each epic (it is a dashboard gadget only).</li>
+      <li>Inline editing, bulk status updates or writing back to Jira fields (it is strictly read-only).</li>
+      <li>Jira Data Center support (it is Jira Cloud only).</li>
+      <li>More than 50 epics or 3,000 child issues inside a single gadget instance.</li>
+      <li>Forecasts weighted by story points rather than completed issue count.</li>
+    </ul>
+
+    <p>For a closer breakdown against ESU Lite and Jira's built-in reports, read <a href="../epic-progress/compare.html">Epic Progress compared</a>. Ready to try it on a dashboard? <a href="https://marketplace.atlassian.com/apps/957101045">Epic Progress is on the Atlassian Marketplace</a> and free for up to 10 users.</p>
+  </main>
+  <footer>Made by Harsh Kamdar · <a href="../security.html">Security</a> · <a href="../support.html">Get help</a></footer>
+</body>
+</html>
